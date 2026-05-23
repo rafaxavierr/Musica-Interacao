@@ -1,0 +1,326 @@
+:root {
+    --bg-dark: #120a0a;
+    --accent-red: #a32a3d;
+    --soft-pink: #e0b0b0;
+    --elegant-beige: #fdf5e6;
+    --mystic-purple: #3a2a3a;
+    --text-light: #fdf5e6;
+    --card-bg: rgba(30, 15, 15, 0.85);
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #1a0f0f, #2a1a2a, #1a0f0f);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(18, 10, 10, 0.7) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+header {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--elegant-beige);
+    text-shadow: 0 0 20px rgba(163, 42, 61, 0.5);
+    margin-bottom: 0.5rem;
+}
+
+#datetime-container {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--soft-pink);
+    opacity: 0.8;
+}
+
+.separator {
+    margin: 0 15px;
+    color: var(--accent-red);
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 2rem;
+}
+
+/* Busca */
+.search-container {
+    margin: 1rem auto 3rem;
+    max-width: 600px;
+    text-align: center;
+}
+
+#music-search {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(245, 245, 220, 0.1);
+    border-radius: 30px;
+    padding: 12px 25px;
+    color: var(--elegant-beige);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+}
+
+#music-search:focus {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 25px rgba(163, 42, 61, 0.3);
+}
+
+/* Carrossel Estilizado */
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 5rem;
+    padding: 0 10px;
+}
+
+.carousel-track-container {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    width: 100%;
+    scrollbar-width: none; /* Firefox */
+}
+
+.carousel-track-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.playlist-grid {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    width: max-content;
+}
+
+.music-card {
+    width: 280px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.music-card.hidden {
+    display: none;
+}
+
+.card-inner {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.2rem;
+    border: 1px solid rgba(163, 42, 61, 0.15);
+    transition: var(--transition-smooth);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--elegant-beige);
+    margin-bottom: 0.4rem;
+}
+
+.card-info p {
+    font-size: 0.75rem;
+    color: var(--soft-pink);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Setas de Navegação */
+.nav-btn {
+    background: rgba(163, 42, 61, 0.2);
+    border: 1px solid rgba(163, 42, 61, 0.4);
+    color: var(--elegant-beige);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    z-index: 10;
+    backdrop-filter: blur(5px);
+    margin: 0 15px;
+}
+
+.nav-btn:hover {
+    background: var(--accent-red);
+    box-shadow: 0 0 20px rgba(163, 42, 61, 0.5);
+    transform: scale(1.1);
+}
+
+/* Hover nos Cards */
+.music-card:hover {
+    transform: translateY(-10px);
+}
+
+.music-card:hover .card-inner {
+    border-color: var(--accent-red);
+}
+
+.music-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Mensagem Não Encontrado */
+#no-results {
+    text-align: center;
+    padding: 2rem;
+    color: var(--soft-pink);
+    font-style: italic;
+}
+
+#no-results.hidden { display: none; }
+
+/* Painel Matemático */
+.interactive-panel {
+    background: linear-gradient(135deg, rgba(30, 15, 15, 0.9), rgba(58, 42, 58, 0.8));
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(163, 42, 61, 0.3);
+    margin-bottom: 5rem;
+    backdrop-filter: blur(15px);
+}
+
+.btn-elegant {
+    background: var(--accent-red);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin: 1.5rem 0;
+    transition: var(--transition-smooth);
+}
+
+.btn-elegant:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(163, 42, 61, 0.4);
+}
+
+.math-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--accent-red);
+}
+
+.math-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-red);
+}
+
+footer {
+    padding: 3rem;
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: rgba(253, 245, 230, 0.3);
+}
+
+.playing {
+    border-color: var(--accent-red) !important;
+    background: rgba(163, 42, 61, 0.1) !important;
+}
+
+.music-preview {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    z-index: 2;
+    position: relative;
+}
+
+.music-preview img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(163, 42, 61, 0.5);
+    transition: var(--transition-smooth);
+}
+
+.music-preview.hidden {
+    display: none;
+}

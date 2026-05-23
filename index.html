@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist - Amor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="overlay"></div>
+    
+    <header>
+        <div id="music-preview" class="music-preview hidden">
+            <img id="preview-img" src="" alt="Preview">
+        </div>
+        <div class="header-content">
+            <h1 id="main-title">Melodias de Amor</h1>
+            <div id="datetime-container">
+                <span id="current-date"></span>
+                <span class="separator">|</span>
+                <span id="current-time"></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="search-container">
+            <div class="input-wrapper">
+                <input type="text" id="music-search" placeholder="Procure por uma melodia..." autocomplete="off">
+                <span class="focus-border"></span>
+            </div>
+            <p id="search-status"></p>
+        </section>
+
+        <div id="no-results" class="hidden">
+            <p>Nenhuma melodia encontrada para sua busca.</p>
+        </div>
+
+        <!-- Estrutura do Carrossel -->
+        <section class="carousel-container">
+            <button id="prev-btn" class="nav-btn" aria-label="Anterior">&#10094;</button>
+            
+            <div class="carousel-track-container">
+                <div class="playlist-grid" id="playlist-grid">
+                    <!-- Cards de Música -->
+                    <div class="music-card" data-song="Iris" data-artist="The Goo Goo Dolls">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/iris.jpg" alt="Iris">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Iris</h3>
+                                <p>The Goo Goo Dolls</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="music-card" data-song="Mirrors" data-artist="Justin Timberlake">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/mirrors.jpg" alt="Mirrors">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Mirrors</h3>
+                                <p>Justin Timberlake</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="music-card" data-song="Video Games" data-artist="Lana Del Rey">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/videogames.jpg" alt="Video Games">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Video Games</h3>
+                                <p>Lana Del Rey</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="music-card" data-song="Raindance" data-artist="Dave">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/raindance.jpg" alt="Raindance">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Raindance</h3>
+                                <p>Dave</p>
+                            </div>
+                        </div>
+                    </div>
+
+                        <div class="music-card" data-song="2 Much" data-artist="Justin Bieber">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/2much.jpg" alt="2 Much">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>2 Much</h3>
+                                <p>Justin Bieber</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="music-card" data-song="Brighter" data-artist="Rüfüs Du Sol">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/brighter.jpg" alt="Brighter">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Brighter</h3>
+                                <p>Rüfüs Du Sol</p>
+                            </div>
+                        </div>
+                    </div>
+
+                        <div class="music-card" data-song="Congratulations" data-artist="Mac Miller">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/congratulations.jpg" alt="Congratulations">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Congratulations</h3>
+                                <p>Mac Miller</p>
+                            </div>
+                        </div>
+                    </div>
+                        <div class="music-card" data-song="All That Matters" data-artist="Justin Bieber">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/allthatmatters.jpg" alt="All That Matters">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>All That Matters</h3>
+                                <p>Justin Bieber</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="music-card" data-song="Wonderwall" data-artist="Oasis">
+                        <div class="card-inner">
+                            <div class="image-container">
+                                <img src="img/wonderwall.jpg" alt="Wonderwall">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Wonderwall</h3>
+                                <p>Oasis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="next-btn" class="nav-btn" aria-label="Próximo">&#10095;</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>by Rafa Xavier</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
