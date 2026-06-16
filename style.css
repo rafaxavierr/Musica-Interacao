@@ -1,12 +1,21 @@
 :root {
     --bg-dark: #120a0a;
     --accent-red: #a32a3d;
+    --accent-red-light: rgba(163, 42, 61, 0.5);
+    --accent-red-border: rgba(163, 42, 61, 0.4);
+    --accent-red-subtle: rgba(163, 42, 61, 0.3);
+    --accent-red-faint: rgba(163, 42, 61, 0.15);
+    --accent-red-dim: rgba(163, 42, 61, 0.2);
+    --accent-red-glow: rgba(163, 42, 61, 0.1);
     --soft-pink: #e0b0b0;
     --elegant-beige: #fdf5e6;
     --mystic-purple: #3a2a3a;
     --text-light: #fdf5e6;
     --card-bg: rgba(30, 15, 15, 0.85);
     --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --blur-light: blur(5px);
+    --blur-medium: blur(10px);
+    --blur-heavy: blur(15px);
 }
 
 * {
@@ -25,12 +34,17 @@ body {
     overflow-x: hidden;
 }
 
-.animated-bg {
+/* Shared full-screen layer base */
+.animated-bg,
+.overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+}
+
+.animated-bg {
     background: linear-gradient(45deg, #1a0f0f, #2a1a2a, #1a0f0f);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
@@ -44,11 +58,6 @@ body {
 }
 
 .overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
     background: radial-gradient(circle at center, transparent 0%, rgba(18, 10, 10, 0.7) 100%);
     pointer-events: none;
     z-index: 0;
@@ -66,7 +75,7 @@ h1 {
     font-size: 3.5rem;
     font-weight: 700;
     color: var(--elegant-beige);
-    text-shadow: 0 0 20px rgba(163, 42, 61, 0.5);
+    text-shadow: 0 0 20px var(--accent-red-light);
     margin-bottom: 0.5rem;
 }
 
@@ -109,12 +118,12 @@ main {
     font-size: 1rem;
     outline: none;
     transition: var(--transition-smooth);
-    backdrop-filter: blur(10px);
+    backdrop-filter: var(--blur-medium);
 }
 
 #music-search:focus {
     border-color: var(--accent-red);
-    box-shadow: 0 0 25px rgba(163, 42, 61, 0.3);
+    box-shadow: 0 0 25px var(--accent-red-subtle);
 }
 
 /* Carrossel Estilizado */
@@ -159,9 +168,9 @@ main {
     background: var(--card-bg);
     border-radius: 12px;
     padding: 1.2rem;
-    border: 1px solid rgba(163, 42, 61, 0.15);
+    border: 1px solid var(--accent-red-faint);
     transition: var(--transition-smooth);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .image-container {
@@ -196,8 +205,8 @@ main {
 
 /* Setas de Navegação */
 .nav-btn {
-    background: rgba(163, 42, 61, 0.2);
-    border: 1px solid rgba(163, 42, 61, 0.4);
+    background: var(--accent-red-dim);
+    border: 1px solid var(--accent-red-border);
     color: var(--elegant-beige);
     width: 50px;
     height: 50px;
@@ -209,13 +218,13 @@ main {
     justify-content: center;
     transition: var(--transition-smooth);
     z-index: 10;
-    backdrop-filter: blur(5px);
+    backdrop-filter: var(--blur-light);
     margin: 0 15px;
 }
 
 .nav-btn:hover {
     background: var(--accent-red);
-    box-shadow: 0 0 20px rgba(163, 42, 61, 0.5);
+    box-shadow: 0 0 20px var(--accent-red-light);
     transform: scale(1.1);
 }
 
@@ -248,9 +257,9 @@ main {
     padding: 3rem 2rem;
     border-radius: 15px;
     text-align: center;
-    border: 1px solid rgba(163, 42, 61, 0.3);
+    border: 1px solid var(--accent-red-subtle);
     margin-bottom: 5rem;
-    backdrop-filter: blur(15px);
+    backdrop-filter: var(--blur-heavy);
 }
 
 .btn-elegant {
@@ -269,7 +278,7 @@ main {
 
 .btn-elegant:hover {
     transform: scale(1.05);
-    box-shadow: 0 5px 15px rgba(163, 42, 61, 0.4);
+    box-shadow: 0 5px 15px var(--accent-red-border);
 }
 
 .math-item {
@@ -299,7 +308,7 @@ footer {
 
 .playing {
     border-color: var(--accent-red) !important;
-    background: rgba(163, 42, 61, 0.1) !important;
+    background: var(--accent-red-glow) !important;
 }
 
 .music-preview {
@@ -317,7 +326,7 @@ footer {
     height: 350px;
     object-fit: cover;
     border-radius: 12px;
-    box-shadow: 0 0 30px rgba(163, 42, 61, 0.5);
+    box-shadow: 0 0 30px var(--accent-red-light);
     transition: var(--transition-smooth);
 }
 
