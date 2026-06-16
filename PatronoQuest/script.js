@@ -1,6 +1,7 @@
 /* ======================================================
    JORNADA DO PATRONO - Script Principal
    Experiência imersiva inspirada no teste do Patrono
+   Personagem: Edwiges (coruja do Harry Potter)
    ====================================================== */
 
 // ==================== VARIÁVEIS GLOBAIS ====================
@@ -44,6 +45,7 @@ const feedbackTexto = document.getElementById('feedback-texto');
 const hudAcertos = document.getElementById('hud-acertos');
 const hudPergunta = document.getElementById('hud-pergunta');
 const trilhaLuz = document.getElementById('trilha-luz');
+const trilhaBrilho = document.getElementById('trilha-brilho');
 const tituloFinal = document.getElementById('titulo-final');
 const mensagemFinal = document.getElementById('mensagem-final');
 const pontuacaoValor = document.getElementById('pontuacao-valor');
@@ -137,6 +139,7 @@ function iniciarJogo() {
         
         // Resetar trilha
         trilhaLuz.style.strokeDashoffset = '2000';
+        trilhaBrilho.style.strokeDashoffset = '2000';
         
         // Resetar pontos mágicos
         var pontosMagicos = document.querySelectorAll('.ponto-magico');
@@ -144,10 +147,10 @@ function iniciarJogo() {
             ponto.classList.remove('ativo', 'completo', 'erro');
         });
 
-        // Posicionar personagem no início
+        // Posicionar Edwiges no início
         posicionarPersonagem(0);
         
-        // Tornar personagem visível
+        // Tornar Edwiges visível com animação de caminhada
         setTimeout(function() {
             personagemEl.classList.add('visivel');
             
@@ -159,6 +162,7 @@ function iniciarJogo() {
             
             // Iniciar primeira parada após animação
             setTimeout(function() {
+                personagemEl.classList.remove('andando');
                 mostrarPergunta();
             }, 1500);
         }, 800);
@@ -167,14 +171,22 @@ function iniciarJogo() {
 
 // ==================== FUNÇÃO MOVER PERSONAGEM ====================
 
-// Move o personagem pela trilha mágica
+// Move a Edwiges pela trilha mágica com animação de caminhada
 function moverPersonagem(indicePonto) {
+    // Adicionar animação de caminhada
+    personagemEl.classList.add('andando');
+    
     var pos = calcularPosicaoTela(posicoesParadas[indicePonto]);
     personagemEl.style.left = pos.x + 'px';
     personagemEl.style.top = pos.y + 'px';
+    
+    // Parar animação de caminhada quando chegar
+    setTimeout(function() {
+        personagemEl.classList.remove('andando');
+    }, 2000);
 }
 
-// Posiciona o personagem sem animação de transição
+// Posiciona a Edwiges sem animação de transição
 function posicionarPersonagem(indicePonto) {
     var pos = calcularPosicaoTela(posicoesParadas[indicePonto]);
     personagemEl.style.transition = 'none';
@@ -206,12 +218,17 @@ function calcularPosicaoTela(posicaoSVG) {
 
 // Ilumina progressivamente a trilha de luz
 function iluminarTrilha(indicePonto) {
-    // Cada ponto ilumina um percentual da trilha
     var totalPontos = posicoesParadas.length;
     var percentual = ((indicePonto + 1) / totalPontos);
     var offset = 2000 - (2000 * percentual);
+    
+    // Animar a trilha luminosa
     trilhaLuz.style.transition = 'stroke-dashoffset 2s ease';
     trilhaLuz.style.strokeDashoffset = offset;
+    
+    // Animar o brilho dourado da trilha
+    trilhaBrilho.style.transition = 'stroke-dashoffset 2.5s ease';
+    trilhaBrilho.style.strokeDashoffset = offset;
 }
 
 // ==================== FUNÇÃO MOSTRAR PERGUNTA ====================
@@ -333,7 +350,7 @@ function proximaParada() {
         return;
     }
     
-    // Mover personagem para próximo ponto
+    // Mover Edwiges para próximo ponto (com animação de caminhada)
     moverPersonagem(perguntaAtual);
     
     // Iluminar próximo trecho da trilha
@@ -343,7 +360,7 @@ function proximaParada() {
     var pontosMagicos = document.querySelectorAll('.ponto-magico');
     pontosMagicos[perguntaAtual].classList.add('ativo');
     
-    // Mostrar próxima pergunta após personagem chegar
+    // Mostrar próxima pergunta após Edwiges chegar
     setTimeout(function() {
         mostrarPergunta();
     }, 2500);
@@ -358,7 +375,7 @@ function finalizarJogo() {
     // Esconder elementos do jogo
     janelaPergunta.classList.add('oculto');
     feedbackEl.classList.add('oculto');
-    personagemEl.classList.remove('visivel');
+    personagemEl.classList.remove('visivel', 'andando');
     
     // Transição de telas
     telaJogo.classList.remove('ativa');
@@ -514,9 +531,9 @@ function criarParticulasFinais(tipo, quantidade) {
 
 // ==================== VAGALUMES ====================
 
-// Cria vagalumes flutuantes no cenário
+// Cria vagalumes flutuantes no cenário (tom amarelo/dourado)
 function criarVagalumes() {
-    var totalVagalumes = 15;
+    var totalVagalumes = 18;
     
     for (var i = 0; i < totalVagalumes; i++) {
         var vagalume = document.createElement('div');
@@ -538,7 +555,7 @@ function criarVagalumes() {
         vagalume.style.animationDelay = Math.random() * duracao + 's';
         
         // Tamanho variável
-        var tamanho = 3 + Math.random() * 3;
+        var tamanho = 3 + Math.random() * 4;
         vagalume.style.width = tamanho + 'px';
         vagalume.style.height = tamanho + 'px';
         
@@ -564,9 +581,10 @@ function criarParticulasInicio() {
         particula.style.width = tamanho + 'px';
         particula.style.height = tamanho + 'px';
         
-        var matiz = 200 + Math.random() * 40;
-        particula.style.background = 'radial-gradient(circle, hsla(' + matiz + ', 60%, 70%, 0.6), transparent)';
-        particula.style.boxShadow = '0 0 ' + (tamanho * 2) + 'px hsla(' + matiz + ', 60%, 60%, 0.3)';
+        // Partículas com tom dourado/amarelo
+        var matiz = 35 + Math.random() * 30;
+        particula.style.background = 'radial-gradient(circle, hsla(' + matiz + ', 70%, 65%, 0.6), transparent)';
+        particula.style.boxShadow = '0 0 ' + (tamanho * 2) + 'px hsla(' + matiz + ', 70%, 55%, 0.3)';
         
         var duracao = 4 + Math.random() * 6;
         var dx = (Math.random() - 0.5) * 50;
@@ -581,7 +599,7 @@ function criarParticulasInicio() {
 
 // ==================== REDIMENSIONAMENTO ====================
 
-// Reposiciona personagem quando a janela muda de tamanho
+// Reposiciona Edwiges quando a janela muda de tamanho
 function handleResize() {
     if (jogoIniciado && personagemEl.classList.contains('visivel')) {
         posicionarPersonagem(perguntaAtual);
