@@ -42,7 +42,7 @@ searchInput.addEventListener('blur', () => {
 
 // Filtro de Busca
 searchInput.addEventListener('input', (e) => {
-    const term = e.target.value.toLowerCase();
+    const term = e.target.value.slice(0, 100).toLowerCase();
     let foundAny = false;
 
     musicCards.forEach(card => {
@@ -98,5 +98,5 @@ musicCards.forEach(card => {
 // Inicialização
 window.addEventListener('DOMContentLoaded', () => {
     initClock();
-    console.log("Carrossel Ethereal ativado.");
+    // App initialized
 });
