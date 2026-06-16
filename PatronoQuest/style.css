@@ -1,0 +1,959 @@
+/* ======================================================
+   JORNADA DO PATRONO - Estilos
+   Experiência imersiva inspirada no teste do Patrono
+   ====================================================== */
+
+/* ==================== RESET E BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #d0e0f0;
+    background: #030810;
+}
+
+/* ==================== TELAS ==================== */
+.tela {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+    z-index: 1;
+}
+
+.tela.ativa {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+/* ==================== FUNDO DA FLORESTA ==================== */
+.fundo-floresta {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/floresta.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+/* Overlay escuro sobre a floresta */
+.fundo-floresta::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(5, 15, 40, 0.4) 0%,
+        rgba(3, 8, 20, 0.75) 60%,
+        rgba(0, 0, 10, 0.92) 100%
+    );
+}
+
+/* ==================== NÉVOA ANIMADA ==================== */
+.nevoa {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    top: 0;
+    left: -50%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+.nevoa-1 {
+    background: 
+        radial-gradient(ellipse 600px 200px at 20% 80%, rgba(100, 140, 200, 0.15), transparent),
+        radial-gradient(ellipse 800px 150px at 60% 70%, rgba(80, 120, 180, 0.1), transparent),
+        radial-gradient(ellipse 500px 180px at 80% 85%, rgba(120, 160, 220, 0.12), transparent);
+    animation: nevoaFlutuar1 25s ease-in-out infinite;
+}
+
+.nevoa-2 {
+    background: 
+        radial-gradient(ellipse 700px 180px at 40% 75%, rgba(90, 130, 190, 0.12), transparent),
+        radial-gradient(ellipse 600px 160px at 70% 65%, rgba(110, 150, 210, 0.08), transparent),
+        radial-gradient(ellipse 900px 200px at 10% 90%, rgba(70, 110, 170, 0.1), transparent);
+    animation: nevoaFlutuar2 30s ease-in-out infinite;
+}
+
+@keyframes nevoaFlutuar1 {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8%); }
+}
+
+@keyframes nevoaFlutuar2 {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-6%); }
+}
+
+/* ==================== VAGALUMES ==================== */
+#vagalumes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.vagalume {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, rgba(220, 200, 100, 0.9), rgba(200, 180, 60, 0.4), transparent);
+    border-radius: 50%;
+    animation: vagalumeFlutuar var(--duracao) ease-in-out infinite;
+    opacity: 0;
+    box-shadow: 0 0 6px 2px rgba(220, 200, 80, 0.5);
+}
+
+@keyframes vagalumeFlutuar {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5);
+    }
+    15% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+        transform: translate(var(--dx), var(--dy)) scale(1);
+    }
+    85% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(var(--dx) * 1.5), calc(var(--dy) * 0.5)) scale(0.3);
+    }
+}
+
+/* ==================== PARTÍCULAS ==================== */
+.container-particulas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.particula {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particulaSubir var(--duracao) ease-out forwards;
+}
+
+@keyframes particulaSubir {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), -120px) scale(0);
+    }
+}
+
+/* ==================== TELA INICIAL ==================== */
+.conteudo-inicial {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem;
+    text-align: center;
+    animation: fadeInConteudo 2s ease forwards;
+}
+
+@keyframes fadeInConteudo {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.titulo-principal {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    color: #e8d8a0;
+    text-shadow: 
+        0 0 20px rgba(200, 170, 60, 0.5),
+        0 0 40px rgba(180, 150, 40, 0.3),
+        0 0 80px rgba(160, 130, 30, 0.15);
+    margin-bottom: 0.5rem;
+    animation: tituloGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes tituloGlow {
+    from {
+        text-shadow: 
+            0 0 20px rgba(200, 170, 60, 0.5),
+            0 0 40px rgba(180, 150, 40, 0.3),
+            0 0 80px rgba(160, 130, 30, 0.15);
+    }
+    to {
+        text-shadow: 
+            0 0 30px rgba(220, 190, 80, 0.7),
+            0 0 60px rgba(200, 170, 60, 0.4),
+            0 0 100px rgba(180, 150, 40, 0.2);
+    }
+}
+
+.subtitulo {
+    font-size: clamp(0.9rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: rgba(200, 190, 160, 0.8);
+    letter-spacing: 0.2em;
+    margin-bottom: 2rem;
+}
+
+.separador-magico {
+    width: clamp(60px, 15vw, 120px);
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(210, 180, 70, 0.6), transparent);
+    margin-bottom: 2rem;
+    animation: separadorPulsar 3s ease-in-out infinite;
+}
+
+@keyframes separadorPulsar {
+    0%, 100% { opacity: 0.5; width: clamp(60px, 15vw, 120px); }
+    50% { opacity: 1; width: clamp(80px, 18vw, 160px); }
+}
+
+.descricao {
+    font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+    color: rgba(180, 190, 200, 0.75);
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+}
+
+/* ==================== BOTÃO MÁGICO ==================== */
+.btn-magico {
+    padding: 1rem 3rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+    letter-spacing: 0.3em;
+    color: #e8d8a0;
+    background: rgba(80, 60, 20, 0.3);
+    border: 1px solid rgba(210, 180, 70, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.btn-magico::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(210, 180, 70, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-magico:hover {
+    background: rgba(100, 80, 30, 0.4);
+    border-color: rgba(230, 200, 90, 0.5);
+    box-shadow: 
+        0 0 20px rgba(200, 170, 60, 0.2),
+        inset 0 0 20px rgba(200, 170, 60, 0.05);
+    transform: scale(1.03);
+}
+
+.btn-magico:hover::before {
+    left: 100%;
+}
+
+.btn-magico:active {
+    transform: scale(0.98);
+}
+
+/* ==================== HUD ==================== */
+#hud {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: flex;
+    gap: 2rem;
+    padding: 0.7rem 2rem;
+    background: rgba(5, 15, 35, 0.7);
+    border: 1px solid rgba(200, 170, 60, 0.15);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    color: rgba(200, 190, 160, 0.9);
+    letter-spacing: 0.05em;
+}
+
+.hud-icone {
+    color: rgba(220, 190, 80, 0.7);
+    font-size: 0.85em;
+}
+
+#hud strong {
+    color: #e0c860;
+}
+
+/* ==================== TRILHA ==================== */
+#trilha-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#trilha-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ponto-magico {
+    fill: rgba(180, 150, 60, 0.15);
+    stroke: rgba(200, 170, 80, 0.2);
+    stroke-width: 2;
+    transition: all 0.8s ease;
+}
+
+.ponto-magico.ativo {
+    fill: rgba(220, 190, 80, 0.7);
+    stroke: rgba(240, 210, 100, 0.9);
+    stroke-width: 3;
+    filter: url(#glow-ponto);
+    animation: pontoMagicoPulsar 2s ease-in-out infinite;
+}
+
+.ponto-magico.completo {
+    fill: rgba(100, 200, 120, 0.6);
+    stroke: rgba(130, 230, 150, 0.8);
+    stroke-width: 2;
+}
+
+.ponto-magico.erro {
+    fill: rgba(180, 80, 80, 0.5);
+    stroke: rgba(200, 100, 100, 0.6);
+    stroke-width: 2;
+}
+
+@keyframes pontoMagicoPulsar {
+    0%, 100% { r: 10; opacity: 0.8; }
+    50% { r: 14; opacity: 1; }
+}
+
+/* ==================== PERSONAGEM (EDWIGES) ==================== */
+#personagem {
+    position: absolute;
+    z-index: 20;
+    width: clamp(60px, 9vw, 100px);
+    height: auto;
+    transition: left 2s ease-in-out, top 2s ease-in-out;
+    opacity: 0;
+}
+
+#personagem.visivel {
+    opacity: 1;
+    transition: opacity 1s ease, left 2s ease-in-out, top 2s ease-in-out;
+}
+
+/* Animação de caminhada da Edwiges (balanço suave) */
+#personagem.andando {
+    animation: edwigesAndar 0.6s ease-in-out infinite;
+}
+
+@keyframes edwigesAndar {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+    25% { 
+        transform: translateY(-3px) rotate(1.5deg); 
+    }
+    50% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+    75% { 
+        transform: translateY(-2px) rotate(-1.5deg); 
+    }
+}
+
+#personagem-img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 8px rgba(220, 200, 100, 0.3))
+            drop-shadow(0 0 15px rgba(200, 180, 60, 0.15));
+}
+
+#personagem-brilho {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(220, 200, 80, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: personagemBrilho 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes personagemBrilho {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* ==================== JANELA DE PERGUNTA ==================== */
+#janela-pergunta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 70;
+    background: rgba(0, 5, 15, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.janela-conteudo {
+    position: relative;
+    width: clamp(300px, 85vw, 650px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: rgba(10, 20, 45, 0.85);
+    border: 1px solid rgba(200, 170, 70, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+        0 0 40px rgba(200, 170, 60, 0.1),
+        0 0 80px rgba(180, 150, 40, 0.05),
+        inset 0 0 40px rgba(200, 170, 60, 0.02);
+    animation: janelaAparecer 0.8s ease forwards;
+}
+
+.janela-borda-brilho {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, rgba(220, 190, 80, 0.3), transparent, rgba(200, 170, 60, 0.15)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: bordaBrilho 4s ease-in-out infinite;
+}
+
+@keyframes bordaBrilho {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes janelaAparecer {
+    from { 
+        opacity: 0; 
+        transform: scale(0.9) translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1) translateY(0); 
+    }
+}
+
+.pergunta-numero {
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+    color: rgba(210, 180, 80, 0.6);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.pergunta-texto {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 400;
+    color: #d0e4f5;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px rgba(100, 160, 255, 0.1);
+}
+
+/* ==================== ALTERNATIVAS ==================== */
+.alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.alternativa {
+    padding: clamp(0.8rem, 2vw, 1rem) clamp(1rem, 3vw, 1.5rem);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    color: rgba(200, 195, 180, 0.9);
+    background: rgba(40, 35, 20, 0.3);
+    border: 1px solid rgba(200, 170, 70, 0.12);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-align: left;
+    line-height: 1.5;
+    position: relative;
+    overflow: hidden;
+}
+
+.alternativa::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(210, 180, 70, 0.06), transparent);
+    transition: left 0.5s ease;
+}
+
+.alternativa:hover {
+    background: rgba(60, 50, 20, 0.4);
+    border-color: rgba(220, 190, 80, 0.35);
+    box-shadow: 
+        0 0 15px rgba(200, 170, 60, 0.12),
+        inset 0 0 15px rgba(200, 170, 60, 0.04);
+    transform: translateX(5px);
+    color: #f0e8d0;
+}
+
+.alternativa:hover::before {
+    left: 100%;
+}
+
+.alternativa.correta {
+    background: rgba(40, 120, 80, 0.4);
+    border-color: rgba(100, 220, 150, 0.5);
+    color: #b0f0d0;
+    box-shadow: 0 0 20px rgba(80, 200, 130, 0.2);
+}
+
+.alternativa.incorreta {
+    background: rgba(120, 40, 40, 0.3);
+    border-color: rgba(200, 80, 80, 0.4);
+    color: #f0b0b0;
+}
+
+.alternativa.desabilitada {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* ==================== FEEDBACK ==================== */
+#feedback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 80;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.feedback-conteudo {
+    padding: 1.2rem 2.5rem;
+    background: rgba(10, 20, 45, 0.9);
+    border: 1px solid rgba(200, 170, 70, 0.25);
+    border-radius: 8px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    text-align: center;
+}
+
+#feedback-texto {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    letter-spacing: 0.15em;
+    color: #d0e4f5;
+    text-shadow: 0 0 15px rgba(200, 170, 60, 0.3);
+}
+
+#feedback.acerto .feedback-conteudo {
+    border-color: rgba(200, 180, 80, 0.4);
+    box-shadow: 0 0 30px rgba(200, 180, 80, 0.15);
+}
+
+#feedback.acerto #feedback-texto {
+    color: #f0e0a0;
+}
+
+#feedback.erro .feedback-conteudo {
+    border-color: rgba(180, 80, 80, 0.3);
+    box-shadow: 0 0 20px rgba(180, 80, 80, 0.1);
+}
+
+#feedback.erro #feedback-texto {
+    color: #e0a0a0;
+}
+
+/* ==================== TELA FINAL ==================== */
+#overlay-final {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    transition: background 2s ease;
+}
+
+.conteudo-final {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem;
+    text-align: center;
+    animation: fadeInConteudo 2s ease forwards;
+}
+
+.titulo-final {
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    margin-bottom: 1.5rem;
+    animation: tituloGlow 4s ease-in-out infinite alternate;
+}
+
+.mensagem-final {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: rgba(200, 195, 180, 0.8);
+    max-width: 550px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+}
+
+.pontuacao-final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.pontuacao-label {
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+    color: rgba(210, 180, 80, 0.6);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.pontuacao-valor {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #e0c860;
+    text-shadow: 0 0 20px rgba(200, 170, 60, 0.4);
+    letter-spacing: 0.1em;
+}
+
+/* Patrono */
+#patrono-container {
+    position: relative;
+    margin-bottom: 2rem;
+    animation: patronoAparecer 2s ease forwards;
+}
+
+#patrono-container.visivel {
+    display: block;
+}
+
+@keyframes patronoAparecer {
+    from { 
+        opacity: 0; 
+        transform: scale(0.5); 
+        filter: brightness(3) blur(10px);
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1); 
+        filter: brightness(1) blur(0);
+    }
+}
+
+#patrono-img {
+    width: clamp(120px, 25vw, 250px);
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(120, 180, 255, 0.6))
+            drop-shadow(0 0 40px rgba(100, 160, 240, 0.3));
+    animation: patronoBrilhar 3s ease-in-out infinite alternate;
+}
+
+@keyframes patronoBrilhar {
+    from {
+        filter: drop-shadow(0 0 20px rgba(120, 180, 255, 0.6))
+                drop-shadow(0 0 40px rgba(100, 160, 240, 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 30px rgba(150, 200, 255, 0.8))
+                drop-shadow(0 0 60px rgba(120, 180, 250, 0.5))
+                drop-shadow(0 0 100px rgba(100, 160, 240, 0.2));
+    }
+}
+
+#patrono-brilho {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(120, 180, 255, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    animation: patronoAura 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes patronoAura {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.4); }
+}
+
+/* Vitória - floresta iluminada */
+.tela.vitoria .fundo-floresta::after {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(30, 40, 20, 0.2) 0%,
+        rgba(15, 25, 10, 0.4) 60%,
+        rgba(5, 15, 5, 0.6) 100%
+    );
+    transition: background 3s ease;
+}
+
+.tela.vitoria #overlay-final {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(200, 170, 60, 0.06) 0%,
+        transparent 70%
+    );
+}
+
+.tela.vitoria .titulo-final {
+    color: #e8d8a0;
+}
+
+/* Derrota - floresta escurecida */
+.tela.derrota .fundo-floresta::after {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(5, 10, 20, 0.7) 0%,
+        rgba(0, 5, 10, 0.9) 60%,
+        rgba(0, 0, 5, 0.98) 100%
+    );
+    transition: background 3s ease;
+}
+
+.tela.derrota #overlay-final {
+    background: rgba(0, 0, 5, 0.3);
+}
+
+.tela.derrota .titulo-final {
+    color: rgba(160, 170, 190, 0.8);
+    text-shadow: 0 0 15px rgba(80, 90, 110, 0.3);
+}
+
+.tela.derrota .pontuacao-valor {
+    color: rgba(160, 170, 190, 0.7);
+}
+
+/* ==================== ANIMAÇÕES UTILITÁRIAS ==================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    #hud {
+        gap: 1rem;
+        padding: 0.5rem 1.2rem;
+        top: 1rem;
+    }
+
+    .janela-conteudo {
+        margin: 1rem;
+    }
+
+    .alternativa {
+        padding: 0.9rem 1rem;
+    }
+
+    #personagem {
+        width: clamp(50px, 12vw, 70px);
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .titulo-principal {
+        letter-spacing: 0.2em;
+    }
+
+    .subtitulo {
+        letter-spacing: 0.1em;
+    }
+
+    .descricao {
+        font-size: 0.85rem;
+        padding: 0 0.5rem;
+    }
+
+    .btn-magico {
+        padding: 0.8rem 2rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+    }
+
+    #hud {
+        gap: 0.8rem;
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .janela-conteudo {
+        padding: 1.2rem;
+    }
+
+    .pergunta-texto {
+        font-size: 1rem;
+    }
+
+    .alternativa {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    #personagem {
+        width: clamp(40px, 14vw, 55px);
+    }
+
+    .pontuacao-valor {
+        font-size: 2.5rem;
+    }
+}
+
+/* Landscape em mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .conteudo-inicial {
+        padding: 1rem;
+    }
+
+    .titulo-principal {
+        font-size: 1.8rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .subtitulo {
+        margin-bottom: 0.8rem;
+    }
+
+    .separador-magico {
+        margin-bottom: 0.8rem;
+    }
+
+    .descricao {
+        margin-bottom: 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    .janela-conteudo {
+        max-height: 90vh;
+        padding: 1rem;
+    }
+
+    .pergunta-texto {
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+
+    .alternativa {
+        padding: 0.6rem 0.9rem;
+    }
+
+    .conteudo-final {
+        padding: 1rem;
+    }
+
+    #patrono-img {
+        width: 100px;
+    }
+}
+
+/* Scrollbar personalizada para a janela de pergunta */
+.janela-conteudo::-webkit-scrollbar {
+    width: 4px;
+}
+
+.janela-conteudo::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.janela-conteudo::-webkit-scrollbar-thumb {
+    background: rgba(200, 170, 60, 0.2);
+    border-radius: 2px;
+}
+
+.janela-conteudo::-webkit-scrollbar-thumb:hover {
+    background: rgba(200, 170, 60, 0.4);
+}

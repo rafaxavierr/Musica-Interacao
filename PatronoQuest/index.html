@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada do Patrono</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== TELA INICIAL ==================== -->
+    <div id="tela-inicial" class="tela ativa">
+        <!-- Fundo com floresta e névoa -->
+        <div class="fundo-floresta"></div>
+        <div class="nevoa nevoa-1"></div>
+        <div class="nevoa nevoa-2"></div>
+
+        <!-- Conteúdo central -->
+        <div class="conteudo-inicial">
+            <h1 class="titulo-principal">JORNADA DO PATRONO</h1>
+            <p class="subtitulo">Siga a luz e descubra seu destino.</p>
+            <div class="separador-magico"></div>
+            <p class="descricao">
+                A floresta guarda antigos mistérios. Apenas aqueles que dominam 
+                os conhecimentos do mundo mágico conseguirão chegar ao fim da jornada.
+            </p>
+            <button id="btn-iniciar" class="btn-magico">INICIAR JORNADA</button>
+        </div>
+
+        <!-- Partículas decorativas da tela inicial -->
+        <div id="particulas-inicio" class="container-particulas"></div>
+    </div>
+
+    <!-- ==================== TELA DO JOGO ==================== -->
+    <div id="tela-jogo" class="tela">
+        <!-- Fundo da floresta -->
+        <div class="fundo-floresta"></div>
+        <div class="nevoa nevoa-1"></div>
+        <div class="nevoa nevoa-2"></div>
+
+        <!-- HUD - Informações do jogo -->
+        <div id="hud">
+            <div class="hud-item">
+                <span class="hud-icone">✦</span>
+                <span>Acertos: <strong id="hud-acertos">0</strong></span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-icone">◆</span>
+                <span>Pergunta: <strong id="hud-pergunta">1</strong>/6</span>
+            </div>
+        </div>
+
+        <!-- Trilha mágica -->
+        <div id="trilha-container">
+            <svg id="trilha-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+                <!-- Filtros e gradientes -->
+                <defs>
+                    <filter id="glow-trilha">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    <filter id="glow-ponto">
+                        <feGaussianBlur stdDeviation="3" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    <!-- Gradiente da trilha com toques dourados -->
+                    <linearGradient id="grad-trilha" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#c9a84c;stop-opacity:0.7"/>
+                        <stop offset="30%" style="stop-color:#7bb8f5;stop-opacity:0.9"/>
+                        <stop offset="60%" style="stop-color:#d4a537;stop-opacity:0.8"/>
+                        <stop offset="100%" style="stop-color:#a0d4ff;stop-opacity:0.7"/>
+                    </linearGradient>
+                    <!-- Gradiente para o chão da trilha (terra/pedra) -->
+                    <linearGradient id="grad-chao" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#3d2e1a;stop-opacity:0.5"/>
+                        <stop offset="50%" style="stop-color:#4a3520;stop-opacity:0.4"/>
+                        <stop offset="100%" style="stop-color:#3d2e1a;stop-opacity:0.5"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Caminho da trilha - chão de terra (mais largo, realista) -->
+                <path id="trilha-chao" 
+                      d="M 50,500 C 150,480 200,350 300,380 C 400,410 450,300 550,280 C 650,260 700,350 800,320 C 900,290 950,200 1050,180 C 1100,170 1130,140 1150,100" 
+                      fill="none" stroke="url(#grad-chao)" stroke-width="28" stroke-linecap="round"/>
+
+                <!-- Caminho da trilha (fundo apagado) -->
+                <path id="trilha-fundo" 
+                      d="M 50,500 C 150,480 200,350 300,380 C 400,410 450,300 550,280 C 650,260 700,350 800,320 C 900,290 950,200 1050,180 C 1100,170 1130,140 1150,100" 
+                      fill="none" stroke="rgba(180,160,80,0.08)" stroke-width="14" stroke-linecap="round"/>
+
+                <!-- Caminho da trilha (iluminado progressivamente) -->
+                <path id="trilha-luz" 
+                      d="M 50,500 C 150,480 200,350 300,380 C 400,410 450,300 550,280 C 650,260 700,350 800,320 C 900,290 950,200 1050,180 C 1100,170 1130,140 1150,100" 
+                      fill="none" stroke="url(#grad-trilha)" stroke-width="5" stroke-linecap="round"
+                      filter="url(#glow-trilha)"
+                      stroke-dasharray="2000" stroke-dashoffset="2000"/>
+
+                <!-- Brilhos dourados ao longo da trilha -->
+                <path id="trilha-brilho" 
+                      d="M 50,500 C 150,480 200,350 300,380 C 400,410 450,300 550,280 C 650,260 700,350 800,320 C 900,290 950,200 1050,180 C 1100,170 1130,140 1150,100" 
+                      fill="none" stroke="rgba(212,180,60,0.15)" stroke-width="20" stroke-linecap="round"
+                      stroke-dasharray="2000" stroke-dashoffset="2000"/>
+
+                <!-- Pontos mágicos ao longo da trilha -->
+                <circle class="ponto-magico" cx="50" cy="500" r="10" data-ponto="0"/>
+                <circle class="ponto-magico" cx="300" cy="380" r="10" data-ponto="1"/>
+                <circle class="ponto-magico" cx="550" cy="280" r="10" data-ponto="2"/>
+                <circle class="ponto-magico" cx="800" cy="320" r="10" data-ponto="3"/>
+                <circle class="ponto-magico" cx="1050" cy="180" r="10" data-ponto="4"/>
+                <circle class="ponto-magico" cx="1150" cy="100" r="10" data-ponto="5"/>
+            </svg>
+        </div>
+
+        <!-- Personagem - Edwiges (coruja) -->
+        <div id="personagem">
+            <img src="img/personagem.png" alt="Edwiges" id="personagem-img"/>
+            <div id="personagem-brilho"></div>
+        </div>
+
+        <!-- Janela de pergunta -->
+        <div id="janela-pergunta" class="oculto">
+            <div class="janela-conteudo">
+                <div class="janela-borda-brilho"></div>
+                <p id="pergunta-numero" class="pergunta-numero"></p>
+                <h2 id="pergunta-texto" class="pergunta-texto"></h2>
+                <div id="alternativas" class="alternativas"></div>
+            </div>
+        </div>
+
+        <!-- Feedback de resposta -->
+        <div id="feedback" class="oculto">
+            <div class="feedback-conteudo">
+                <p id="feedback-texto"></p>
+            </div>
+        </div>
+
+        <!-- Container de partículas do jogo -->
+        <div id="particulas-jogo" class="container-particulas"></div>
+    </div>
+
+    <!-- ==================== TELA FINAL ==================== -->
+    <div id="tela-final" class="tela">
+        <div class="fundo-floresta"></div>
+        <div class="nevoa nevoa-1"></div>
+        <div class="nevoa nevoa-2"></div>
+
+        <!-- Overlay de vitória/derrota -->
+        <div id="overlay-final"></div>
+
+        <!-- Conteúdo final -->
+        <div id="conteudo-final" class="conteudo-final">
+            <!-- Patrono (aparece só na vitória) -->
+            <div id="patrono-container" class="oculto">
+                <img src="img/patrono.png" alt="Patrono" id="patrono-img"/>
+                <div id="patrono-brilho"></div>
+            </div>
+
+            <h1 id="titulo-final" class="titulo-final"></h1>
+            <p id="mensagem-final" class="mensagem-final"></p>
+            <div class="pontuacao-final">
+                <span class="pontuacao-label">Pontuação Final</span>
+                <span id="pontuacao-valor" class="pontuacao-valor"></span>
+            </div>
+            <button id="btn-reiniciar" class="btn-magico">JOGAR NOVAMENTE</button>
+        </div>
+
+        <!-- Partículas finais -->
+        <div id="particulas-final" class="container-particulas"></div>
+    </div>
+
+    <!-- Vagalumes globais -->
+    <div id="vagalumes"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
